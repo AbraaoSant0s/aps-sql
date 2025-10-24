@@ -1,0 +1,119 @@
+CREATE DATABASE Modelo_Celular;
+
+USE Modelo_Celular;
+
+CREATE TABLE Marca(
+IdCel INT PRIMARY KEY AUTO_INCREMENT,
+Nome_Marca VARCHAR(30) NOT NULL
+);
+
+INSERT INTO Marca (Nome_Marca) VALUES
+('Iphone'),
+('Realme'),
+('Motorola');
+
+
+CREATE TABLE Casa_1 (
+IdPessoa INT PRIMARY KEY AUTO_INCREMENT,
+Nome VARCHAR (20) NOT NULL,
+Genero VARCHAR(10) NOT NULL,
+Idade TINYINT,
+Marca VARCHAR(20),
+IdCel INT NOT NULL,
+FOREIGN KEY(IdCel)REFERENCES Marca(IdCel)
+);
+
+INSERT INTO Casa_1 (Nome,Genero,Idade,Marca,IdCel) VALUES
+('Lohana','Feminino',19,'Iphone', 1),
+('Abraao','Marculino',26,'Realme',2);
+
+CREATE TABLE Casa_2 (
+IdPessoa INT PRIMARY KEY AUTO_INCREMENT,
+Nome VARCHAR (20) NOT NULL,
+Genero VARCHAR(10) NOT NULL,
+Idade TINYINT,
+Marca VARCHAR(20),
+IdCel INT NOT NULL,
+FOREIGN KEY(IdCel)REFERENCES Marca(IdCel)
+);
+
+INSERT INTO Casa_2 (Nome,Genero,Idade,Marca,IdCel) VALUES
+('Lorena','Feminino',28,'Iphone',1),
+('Luis Miguel','Masculino',13,'Realme',2),
+('Zelia Maria','Feminino',53,'Realme',2),
+('Amanda','Feminino',20,'Iphone',1);
+
+CREATE TABLE Casa_3 (
+IdPessoa INT PRIMARY KEY AUTO_INCREMENT,
+Nome VARCHAR (20) NOT NULL,
+Genero VARCHAR(10) NOT NULL,
+Idade TINYINT,
+Marca VARCHAR(20),
+IdCel INT NOT NULL,
+FOREIGN KEY(IdCel)REFERENCES Marca(IdCel)
+);
+
+INSERT INTO Casa_3 (Nome,Genero,Idade,Marca,IdCel) VALUES
+('Eduarda','Feminino',24,'Iphone',1),
+('Luan','Masculino',26,'Iphone',1);
+
+CREATE TABLE Casa_4 (
+IdPessoa INT PRIMARY KEY AUTO_INCREMENT,
+Nome VARCHAR (20) NOT NULL,
+Genero VARCHAR(10) NOT NULL,
+Idade TINYINT,
+Marca VARCHAR(20),
+IdCel INT NOT NULL,
+FOREIGN KEY(IdCel)REFERENCES Marca(IdCel)
+);
+
+INSERT INTO Casa_4 (Nome,Genero,Idade,Marca,IdCel) VALUES
+('Veridiana','Feminino',44,'Motorola',3);
+
+INSERT INTO Marca (Nome_Marca) VALUES
+('Samsung');
+
+CREATE TABLE Casa_5 (
+IdPessoa INT PRIMARY KEY AUTO_INCREMENT,
+Nome  Varchar(20) NOT NULL,
+Genero VARCHAR(10) NOT NULL,
+Idade TINYINT,
+Marca Varchar(20) NOT NULL,
+IdCel INT NOT NULL,
+FOREIGN KEY(IdCel)REFERENCES Marca(IdCel)
+);
+
+INSERT INTO Casa_5 (Nome,Genero,Idade,Marca,IdCel) VALUES
+('Luana','Feminino',29,'Motorola',3),
+('Rafael','Masculino',34,'Sansung',4);
+
+CREATE VIEW Pessoas_com_Iphone AS
+SELECT IdPessoa, Nome, 'Casa_1' AS Casa
+FROM Casa_1
+WHERE iDCel = 1
+
+UNION ALL
+
+SELECT IdPessoa, Nome, 'Casa_2' AS Casa
+FROM Casa_2
+WHERE iDCel = 1
+
+UNION ALL
+
+SELECT IdPessoa, Nome, 'Casa_3' AS Casa
+FROM Casa_3
+WHERE iDCel = 1
+
+UNION ALL
+
+SELECT IdPessoa, Nome, 'Casa_4' AS Casa
+FROM Casa_4
+WHERE iDCel = 1
+
+UNION ALL
+
+SELECT IdPessoa, Nome, 'Casa_5' AS Casa
+FROM Casa_5
+WHERE iDCel = 1;
+
+select*from Pessoas_com_Iphone;
